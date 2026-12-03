@@ -1,6 +1,4 @@
 ---
-# GitHub fills this in with every photo in your photos folders.
-# You don't need to edit this file.
 layout: null
 ---
 {%- assign files = site.static_files | where_exp: "f", "f.path contains '/photos/'" -%}

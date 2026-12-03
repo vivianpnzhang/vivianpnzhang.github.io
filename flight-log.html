@@ -31,7 +31,7 @@
 
     <header class="nav">
       <a class="nav-logo" href="./">vz<span>.</span></a>
-      <a class="nav-status" href="resume.pdf" target="_blank" rel="noopener"><i class="dot"></i>open to 2027 finance internships <span aria-hidden="true">↗</span></a>
+      <a class="nav-status" href="resume.pdf" target="_blank" rel="noopener"><i class="dot"></i>open to 2027 internships <span aria-hidden="true">↗</span></a>
       <div class="nav-right">
         <nav class="nav-links">
           <a href="./">home</a>
@@ -51,8 +51,6 @@
         <p class="lede">working toward my commercial pilot licence, one flight at a time</p>
       </section>
 
-      <!-- To update your hours: change the numbers in this section.
-           The bar fills itself from the "data-hours" and "data-goal" numbers. -->
       <p class="label">progress</p>
       <div class="goal" data-hours="51.7" data-goal="200">
         <div class="goal-top">
@@ -70,7 +68,6 @@
         <div class="stat"><b>49.7</b><small>hrs to PPL</small></div>
       </div>
 
-      <!-- To add a milestone: copy one <li> ... </li> block, paste it at the top, and change the words. -->
       <p class="label">milestones</p>
       <ol class="timeline">
         <li class="now">
@@ -132,7 +129,6 @@
   </div>
 
   <script>
-    // Fill the progress bar from the numbers above
     document.querySelectorAll(".goal").forEach((g) => {
       const pct = Math.min(100, (parseFloat(g.dataset.hours) / parseFloat(g.dataset.goal)) * 100);
       g.querySelector(".goal-bar i").style.width = pct.toFixed(1) + "%";
