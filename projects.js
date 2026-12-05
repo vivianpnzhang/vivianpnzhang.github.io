@@ -1,4 +1,3 @@
-
 const FILTERS = ["Business", "Aviation", "Personal"];
 
 const PROJECTS = [
@@ -11,17 +10,6 @@ const PROJECTS = [
     page: "native-case.html",
     image: "native-cover.jpg",
     pageLabel: "read the case",
-    links: [],
-  },
-  {
-    title: "Coca-Cola Canada Bottling consulting case",
-    cover: "upcoming · team presentation",
-    blurb: "BU111 consulting case: analyzing Coca-Cola Canada Bottling's business situation, writing an individual recommendation, and presenting it as a team.",
-    stack: ["BU111", "Consulting case", "Team presentation"],
-    category: "Business",
-    page: "coca-cola-case.html",
-    art: "coke",
-    pageLabel: "preview",
     links: [],
   },
   {
@@ -57,27 +45,16 @@ const PROJECTS = [
     pageLabel: "listen",
     links: [],
   },
-  // ↓ To add a project: copy the block above (from { to },), paste it here, and change the words.
 ];
 
-// ---------------- (no need to edit below this line) ----------------
-
-// Quick sketches for the card tops, one per project.
 const SKETCH = (wash, ink) => `<svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block" aria-hidden="true"><rect width="360" height="140" fill="#f6efe4"/>${wash}<g fill="none" stroke="#1d2a40" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ink}</g></svg>`;
 const blob = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#f2b5a5" opacity=".45" transform="rotate(-12 ${cx} ${cy})"/>`;
 const COVERS = {
-  // deodorant stick
   native: SKETCH(blob(204, 84, 32, 38),
     `<path d="M164 38 h32 q4 0 4 4 v10 h-40 v-10 q0 -4 4 -4z"/>
      <path d="M158 52 h44 q4 0 4 5 v58 q0 6 -6 6 h-40 q-6 0 -6 -6 v-58 q0 -5 4 -5z"/>
      <path d="M168 78 h24"/><path d="M168 86 h14"/>
      <path d="M161 54 l-1 60" opacity=".5"/>`),
-  // contour bottle
-  coke: SKETCH(blob(194, 90, 26, 34),
-    `<path d="M172 22 h16"/>
-     <path d="M173 24 v12 c0 8 -8 13 -8 27 c0 10 6 14 6 22 c0 9 -7 13 -7 25 v8 q0 4 4 4 h20 q4 0 4 -4 v-8 c0 -12 -7 -16 -7 -25 c0 -8 6 -12 6 -22 c0 -14 -8 -19 -8 -27 v-12"/>
-     <path d="M168 84 q12 -6 24 0"/><path d="M171 92 q9 -4 18 0"/>`),
-  // high-wing Cessna, side view
   cpl: SKETCH(blob(184, 84, 50, 22),
     `<path d="M112 80 c18 -6 40 -10 70 -10 l24 2 c10 1 16 6 15 10 l-24 5 l-70 1 c-8 0 -14 -3 -15 -8z"/>
      <path d="M118 78 l-12 -24 h10 l18 22"/>
@@ -87,7 +64,6 @@ const COVERS = {
      <path d="M222 72 v14" opacity=".5"/><path d="M224 70 v18" opacity=".5"/>
      <path d="M168 86 l-3 10"/><circle cx="164" cy="99" r="3.5"/>
      <path d="M210 84 l1 9"/><circle cx="211" cy="96" r="3"/>`),
-  // glider from above: long straight wings, slim body, T-tail
   glider: SKETCH(blob(196, 74, 44, 30),
     `<g transform="rotate(-14 180 72)">
       <path d="M180 28 c4 0 5 6 5 14 l-1 66 q-4 4 -8 0 l-1 -66 c0 -8 1 -14 5 -14z"/>
@@ -96,7 +72,6 @@ const COVERS = {
       <path d="M180 104 l-22 3 q-2 3 0 5 h44 q2 -2 0 -5 l-22 -3"/>
       <path d="M177 34 q3 -3 6 0"/>
     </g>`),
-  // violin
   music: SKETCH(blob(190, 90, 30, 38),
     `<path d="M180 26 q-6 -4 -8 2 q-1 5 4 6"/>
      <path d="M178 34 v28"/><path d="M182 34 v28"/>
