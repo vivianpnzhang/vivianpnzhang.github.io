@@ -1,4 +1,4 @@
-const FILTERS = ["Business", "Aviation", "Personal"];
+const FILTERS = ["Business", "Aviation", "Sports", "STEM", "Personal"];
 
 const PROJECTS = [
   {
@@ -10,17 +10,6 @@ const PROJECTS = [
     page: "native-case.html",
     image: "native-cover.jpg",
     pageLabel: "read the case",
-    links: [],
-  },
-  {
-    title: "Coca-Cola Canada Bottling consulting case",
-    cover: "upcoming · team presentation",
-    blurb: "BU111 consulting case: analyzing Coca-Cola Canada Bottling's business situation, writing an individual recommendation, and presenting it as a team.",
-    stack: ["BU111", "Consulting case", "Team presentation"],
-    category: "Business",
-    page: "coca-cola-case.html",
-    art: "coke",
-    pageLabel: "preview",
     links: [],
   },
   {
@@ -46,6 +35,42 @@ const PROJECTS = [
     links: [],
   },
   {
+    title: "BudJetTech FTC 25049",
+    cover: "inspire award · worlds",
+    blurb: "A FIRST Tech Challenge robotics team promoting diversity in STEM: 55+ initiatives, 2,200+ participants, an Inspire Award and a trip to the World Championships in Houston.",
+    stack: ["FIRST Tech Challenge", "Outreach", "Mentorship"],
+    category: "STEM",
+    page: "robotics.html",
+    image: "budjettech-cover.jpg",
+    art: "robotics",
+    pageLabel: "see the season",
+    links: [],
+  },
+  {
+    title: "Figure skating",
+    cover: "2× skate ontario silver",
+    blurb: "Two silvers at Skate Ontario events, the Double Salchow and Double Axel clubs, and over a year teaching little kids to skate at Scarboro Figure Skating Club.",
+    stack: ["Skate Ontario", "Competition", "Coaching"],
+    category: "Sports",
+    page: "figure-skating.html",
+    image: "skating-cover.jpg",
+    art: "skating",
+    pageLabel: "watch me skate",
+    links: [],
+  },
+  {
+    title: "Kung fu",
+    cover: "represented canada 2×",
+    blurb: "Represented Canada twice at international wushu competitions in Zhengzhou and Hong Kong, winning 1 gold, 3 silver and 1 bronze.",
+    stack: ["Wushu", "Team Canada", "Gold · Silver · Bronze"],
+    category: "Sports",
+    page: "kung-fu.html",
+    image: "kungfu-cover.jpg",
+    art: "kungfu",
+    pageLabel: "read my story",
+    links: [],
+  },
+  {
     title: "Music",
     cover: "piano · violin · clarinet · baritone · tuba",
     blurb: "A few performances, and a bit about the five instruments I've been lucky enough to learn.",
@@ -66,10 +91,6 @@ const COVERS = {
      <path d="M158 52 h44 q4 0 4 5 v58 q0 6 -6 6 h-40 q-6 0 -6 -6 v-58 q0 -5 4 -5z"/>
      <path d="M168 78 h24"/><path d="M168 86 h14"/>
      <path d="M161 54 l-1 60" opacity=".5"/>`),
-  coke: SKETCH(blob(194, 90, 26, 34),
-    `<path d="M172 22 h16"/>
-     <path d="M173 24 v12 c0 8 -8 13 -8 27 c0 10 6 14 6 22 c0 9 -7 13 -7 25 v8 q0 4 4 4 h20 q4 0 4 -4 v-8 c0 -12 -7 -16 -7 -25 c0 -8 6 -12 6 -22 c0 -14 -8 -19 -8 -27 v-12"/>
-     <path d="M168 84 q12 -6 24 0"/><path d="M171 92 q9 -4 18 0"/>`),
   cpl: SKETCH(blob(184, 84, 50, 22),
     `<path d="M112 80 c18 -6 40 -10 70 -10 l24 2 c10 1 16 6 15 10 l-24 5 l-70 1 c-8 0 -14 -3 -15 -8z"/>
      <path d="M118 78 l-12 -24 h10 l18 22"/>
@@ -94,6 +115,28 @@ const COVERS = {
      <path d="M172 84 q-4 4 0 10"/><path d="M188 84 q4 4 0 10"/>
      <path d="M174 100 h12"/><path d="M178 40 v62" opacity=".5"/><path d="M182 40 v62" opacity=".5"/>
      <path d="M214 36 l-54 92" opacity=".7"/>`),
+  robotics: SKETCH(blob(182, 80, 40, 32),
+    `<rect x="150" y="56" width="62" height="44" rx="6"/>
+     <circle cx="168" cy="76" r="5"/><circle cx="194" cy="76" r="5"/>
+     <path d="M172 90 h18"/>
+     <path d="M181 56 v-14"/><circle cx="181" cy="38" r="4"/>
+     <path d="M150 74 h-14 v18"/><path d="M212 74 h14 v18"/>
+     <circle cx="160" cy="110" r="8"/><circle cx="202" cy="110" r="8"/>
+     <path d="M168 110 h26"/><path d="M160 100 v2" opacity=".6"/><path d="M202 100 v2" opacity=".6"/>`),
+  skating: SKETCH(blob(186, 80, 46, 26),
+    `<path d="M160 36 h22 q4 0 4 4 v30 c0 6 6 10 14 12 l16 4 q8 2 8 10 v4 h-70 v-58 q0 -6 6 -6z"/>
+     <path d="M164 46 l14 2"/><path d="M164 54 l14 2"/><path d="M164 62 l14 2"/>
+     <path d="M156 100 h68"/>
+     <path d="M166 100 v10"/><path d="M212 100 v10"/>
+     <path d="M146 110 h82 q8 0 10 -6"/>
+     <path d="M118 120 q40 -6 80 0 t70 -2" opacity=".5"/>`),
+  kungfu: SKETCH(blob(180, 82, 46, 30),
+    `<path d="M180 112 l-62 -52 q30 -30 62 -32 q32 2 62 32 z"/>
+     <path d="M180 112 l-40 -66"/><path d="M180 112 l-20 -76"/>
+     <path d="M180 112 v-82"/><path d="M180 112 l20 -76"/>
+     <path d="M180 112 l40 -66"/>
+     <circle cx="180" cy="110" r="3"/>
+     <path d="M180 113 q-4 10 2 18 q4 4 -2 8" opacity=".7"/>`),
 };
 
 const grid = document.getElementById("grid");
@@ -124,7 +167,7 @@ function renderCards() {
     .map(
       (p, i) => `
     <${p.page ? `a href="${esc(p.page)}"` : "article"} class="card${p.page ? " card-link" : ""}" style="animation-delay:${i * 60}ms">
-      <div class="card-cover cover-${PROJECTS.indexOf(p) % 4}"${(p.art && COVERS[p.art]) || p.image ? ' style="padding:0"' : ""}>${p.art && COVERS[p.art] ? COVERS[p.art] : p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : esc(p.cover || p.title)}</div>
+      <div class="card-cover cover-${PROJECTS.indexOf(p) % 4}"${(p.art && COVERS[p.art]) || p.image ? ' style="padding:0"' : ""}>${p.art && COVERS[p.art] ? COVERS[p.art] : ""}${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy"${p.art && COVERS[p.art] ? ' onerror="this.remove()"' : ""}>` : ""}${!(p.art && COVERS[p.art]) && !p.image ? esc(p.cover || p.title) : ""}</div>
       <div class="card-body">
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.blurb)}</p>
