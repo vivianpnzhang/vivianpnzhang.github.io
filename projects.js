@@ -13,6 +13,17 @@ const PROJECTS = [
     links: [],
   },
   {
+    title: "Coca-Cola Canada Bottling consulting case",
+    cover: "upcoming · team presentation",
+    blurb: "BU111 consulting case: analyzing Coca-Cola Canada Bottling's business situation, writing an individual recommendation, and presenting it as a team.",
+    stack: ["BU111", "Consulting case", "Team presentation"],
+    category: "Business",
+    page: "coca-cola-case.html",
+    art: "coke",
+    pageLabel: "preview",
+    links: [],
+  },
+  {
     title: "Working toward my Commercial Pilot Licence",
     cover: "in progress · 51.7 / 200 hrs",
     blurb: "Building flight hours toward a Commercial Pilot Licence, after earning my private pilot and glider licences through the Air Cadet program.",
@@ -55,6 +66,10 @@ const COVERS = {
      <path d="M158 52 h44 q4 0 4 5 v58 q0 6 -6 6 h-40 q-6 0 -6 -6 v-58 q0 -5 4 -5z"/>
      <path d="M168 78 h24"/><path d="M168 86 h14"/>
      <path d="M161 54 l-1 60" opacity=".5"/>`),
+  coke: SKETCH(blob(194, 90, 26, 34),
+    `<path d="M172 22 h16"/>
+     <path d="M173 24 v12 c0 8 -8 13 -8 27 c0 10 6 14 6 22 c0 9 -7 13 -7 25 v8 q0 4 4 4 h20 q4 0 4 -4 v-8 c0 -12 -7 -16 -7 -25 c0 -8 6 -12 6 -22 c0 -14 -8 -19 -8 -27 v-12"/>
+     <path d="M168 84 q12 -6 24 0"/><path d="M171 92 q9 -4 18 0"/>`),
   cpl: SKETCH(blob(184, 84, 50, 22),
     `<path d="M112 80 c18 -6 40 -10 70 -10 l24 2 c10 1 16 6 15 10 l-24 5 l-70 1 c-8 0 -14 -3 -15 -8z"/>
      <path d="M118 78 l-12 -24 h10 l18 22"/>
@@ -138,4 +153,3 @@ chipsEl.addEventListener("click", (e) => {
 
 renderChips();
 renderCards();
-
