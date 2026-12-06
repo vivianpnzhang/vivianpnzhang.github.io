@@ -1,19 +1,7 @@
-// ================================================================
-//  PHOTOS PAGE: you don't need to edit this file.
-//
-//  To add a photo: upload it into the right folder:
-//    photos/flying, photos/travel or photos/life
-//  Any file name works. Photos show in file-name order
-//  (photo_001 first, then photo_002...), so rename them to change the order.
-//
-//  To caption it, open captions.txt in the same folder and add a line:
-//    photo_003.jpg = First solo at Bromont!
-// ================================================================
-
 const FOLDERS = ["flying", "travel", "life"];
 const IMAGE = /\.(jpe?g|png|webp|gif|avif)$/i;
 const EXTENSIONS = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
-const MAX_GAP = 3;     // (backup method) stop after this many missing numbers in a row
+const MAX_GAP = 3;
 const MAX_PHOTOS = 300;
 let listPromise = null;
 
@@ -28,7 +16,6 @@ function esc(s) {
   return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-// Check whether an image exists by trying to load it
 function tryLoad(url) {
   return new Promise((resolve) => {
     const img = new Image();
@@ -57,12 +44,10 @@ async function loadCaptions(folder) {
       const m = line.match(/^\s*([^=]+?)\s*=\s*(.+)$/);
       if (m) captions[m[1].toLowerCase()] = m[2].trim();
     });
-  } catch (e) { /* no captions file: that's fine */ }
+  } catch (e) {}
   return captions;
 }
 
-// A caption line can use the full name (photo_003.jpg), the name without
-// the ending (photo_003), or just the number (3).
 function captionFor(captions, url) {
   const name = decodeURIComponent(url.split("/").pop()).toLowerCase();
   const base = name.replace(/\.[^.]+$/, "");
@@ -70,7 +55,6 @@ function captionFor(captions, url) {
   return captions[name] || captions[base] || (num && captions[String(+num)]) || "";
 }
 
-// GitHub writes photo-list.json with every photo it finds in the photos folders
 function loadList() {
   if (!listPromise) {
     listPromise = fetch("photo-list.json", { cache: "no-cache" })
@@ -90,7 +74,6 @@ async function loadFolder(folder) {
       .filter((p) => p.startsWith(`photos/${folder}/`) && IMAGE.test(p))
       .map((p) => encodeURI(p));
   } else {
-    // Backup method (e.g. previewing on your computer): look for 1.jpg, 2.jpg ...
     let gap = 0;
     for (let n = 1; n <= MAX_PHOTOS && gap < MAX_GAP; n++) {
       const url = await findPhoto(folder, n);
@@ -128,14 +111,12 @@ async function showTab(folder) {
   galleryEl.innerHTML = '<p class="gallery-loading">loading…</p>';
   emptyEl.hidden = true;
   const photos = await loadFolder(folder);
-  // Only draw if the user hasn't switched tabs while this was loading
   if (location.hash.slice(1) === folder) render(photos);
 }
 
 tabs.forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
 showTab(location.hash.slice(1) || FOLDERS[0]);
 
-// ---------- Lightbox ----------
 const lightbox = document.getElementById("lightbox");
 const lbMedia = document.getElementById("lbMedia");
 const lbCaption = document.getElementById("lbCaption");
