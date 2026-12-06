@@ -24,6 +24,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.shot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+}
+.shot:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.shot::before { content: attr(data-label); }
+.shot:has(img) { border-style: solid; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 640px) {
+  .shots { grid-template-columns: 1fr; }
+  .shot:first-child { aspect-ratio: 4 / 3; }
+}
+.video.clip { display: grid; place-items: center; border-style: dashed; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 18px; }
+.video.clip::before { content: attr(data-label); }
+.video.clip:has(video) { border-style: solid; background: #000; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.shots.kf { grid-template-columns: 1fr 1fr; grid-template-areas: "a a" "b c" "b d" "e e"; }
+.shots.kf .shot { aspect-ratio: auto; }
+.shots.kf .shot:nth-child(1) { grid-area: a; aspect-ratio: 16 / 9; }
+.shots.kf .shot:nth-child(2) { grid-area: b; }
+.shots.kf .shot:nth-child(3) { grid-area: c; aspect-ratio: 4 / 3; }
+.shots.kf .shot:nth-child(4) { grid-area: d; aspect-ratio: 3 / 2; }
+.shots.kf .shot:nth-child(5) { grid-area: e; aspect-ratio: 16 / 9; }
+@media (max-width: 640px) {
+  .shots.kf { grid-template-columns: 1fr; grid-template-areas: none; }
+  .shots.kf .shot:nth-child(n) { grid-area: auto; aspect-ratio: 3 / 2; }
+  .shots.kf .shot:nth-child(2) { aspect-ratio: 3 / 4; }
+}
+.shots.sk { grid-template-columns: repeat(4, 1fr); }
+.shots.sk .shot { aspect-ratio: 3 / 4; }
+.shots.sk .shot:first-child { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; }
+.clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 1.8em; }
+.clips .video { margin: 0; aspect-ratio: 9 / 16; }
+.clips .video.wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.clips .video video { object-fit: cover; }
+@media (max-width: 640px) {
+  .shots.sk { grid-template-columns: 1fr 1fr; }
+  .shots.sk .shot:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 4; }
+  .clips { grid-template-columns: 1fr 1fr; }
+  .clips .video:last-child { grid-column: 1 / -1; aspect-ratio: 3 / 4; }
+}
+.shots.rb { grid-template-columns: 1fr 1fr; grid-template-areas: "a a" "b c" "b d" "e e"; }
+.shots.rb .shot { aspect-ratio: auto; }
+.shots.rb .shot:nth-child(1) { grid-area: a; aspect-ratio: 16 / 9; }
+.shots.rb .shot:nth-child(2) { grid-area: b; }
+.shots.rb .shot:nth-child(3) { grid-area: c; aspect-ratio: 4 / 3; }
+.shots.rb .shot:nth-child(4) { grid-area: d; aspect-ratio: 4 / 3; }
+.shots.rb .shot:nth-child(5) { grid-area: e; aspect-ratio: 16 / 9; }
+@media (max-width: 640px) {
+  .shots.rb { grid-template-columns: 1fr; grid-template-areas: none; }
+  .shots.rb .shot:nth-child(n) { grid-area: auto; aspect-ratio: 4 / 3; }
+  .shots.rb .shot:nth-child(2) { aspect-ratio: 3 / 4; }
+}
+  </style>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -57,9 +124,12 @@
         <div class="stat"><b>3</b><small>silver</small></div>
         <div class="stat"><b>1</b><small>bronze</small></div>
       </div>
+      <ul class="badges soft" style="margin-top:18px">
+        <li>10+ showcase performances for crowds of thousands</li>
+      </ul>
 
       <div class="prose" style="margin-top:26px">
-        <p>I fell in love with martial arts as a kid. Kung fu was the first thing that ever felt like it belonged to me, and it connected me to my culture in a way nothing else did. Every stance and form carried centuries of history, and learning them made me feel closer to where my family comes from, to the stories I grew up hearing, and to a part of myself I was still figuring out. Training was hard and repetitive, but I loved the discipline of it: showing up, drilling the same movements until they felt natural, and slowly earning the confidence that comes with that. I competed for three years, and twice I had the honour of representing Canada on an international stage. Eventually I moved on from competing and switched to Muay Thai, but kung fu never really left. I still practice on my own to this day, and it's still one of the ways I stay grounded and connected to my roots.</p>
+        <p>I fell in love with martial arts as a kid. Kung fu was the first thing that ever felt like it belonged to me, and it connected me to my culture in a way nothing else did. Every stance and form carried centuries of history, and learning them made me feel closer to where my family comes from, to the stories I grew up hearing, and to a part of myself I was still figuring out. Training was hard and repetitive, but I loved the discipline of it: showing up, drilling the same movements until they felt natural, and slowly earning the confidence that comes with that. I competed for three years, and twice I had the honour of representing Canada on an international stage. Outside of competition, I performed in more than ten showcases, often in front of crowds of thousands, which taught me how to stay calm and present when every eye is on you. Eventually I moved on from competing and switched to Muay Thai, but kung fu never really left. I still practice on my own to this day, and it's still one of the ways I stay grounded and connected to my roots.</p>
       </div>
 
       <p class="label">competitions</p>
@@ -75,12 +145,12 @@
       </ul>
 
       <p class="label">photos</p>
-      <div class="shots">
-        <figure class="shot" data-label="kung fu 1"><img src="kungfu-1.jpg" alt="Kung fu photo 1" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="shot" data-label="kung fu 2"><img src="kungfu-2.jpg" alt="Kung fu photo 2" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="shot" data-label="kung fu 3"><img src="kungfu-3.jpg" alt="Kung fu photo 3" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="shot" data-label="kung fu 4"><img src="kungfu-4.jpg" alt="Kung fu photo 4" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="shot" data-label="kung fu 5"><img src="kungfu-5.jpg" alt="Kung fu photo 5" loading="lazy" onerror="this.remove()"></figure>
+      <div class="shots kf">
+        <figure class="shot" data-label="kung fu 5"><img src="kungfu-5.jpg" alt="Our team performing on stage with flags" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="shot" data-label="kung fu 1"><img src="kungfu-1.jpg" alt="Me as a kid, practicing a flexibility drill on the mats" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="shot" data-label="kung fu 2"><img src="kungfu-2.jpg" alt="Our team together in competition uniforms" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="shot" data-label="kung fu 3"><img src="kungfu-3.jpg" alt="Opening ceremony at an international wushu competition" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="shot" data-label="kung fu 4"><img src="kungfu-4.jpg" alt="A group performance for a crowd outdoors" loading="lazy" onerror="this.remove()"></figure>
       </div>
 
       <div class="mini-links"><a class="pill" href="projects.html">← back to projects</a></div>
